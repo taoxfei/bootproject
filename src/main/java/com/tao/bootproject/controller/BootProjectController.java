@@ -45,7 +45,7 @@ public class BootProjectController {
              Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery("SELECT * FROM student")) {
 
-            // 获取列名
+            // 获取列名数量
             int columnCount = resultSet.getMetaData().getColumnCount();
             while (resultSet.next()) {
                 Map<String, Object> row = new HashMap<>();
