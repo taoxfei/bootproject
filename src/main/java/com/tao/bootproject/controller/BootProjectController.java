@@ -38,10 +38,6 @@ public class BootProjectController {
 
     private static int count = 0;
 
-    /*@RequestMapping(value = "/getName")
-    public String getData(){
-        return studentService.selectByPrimaryKey(2).toString();
-    }*/
     @RequestMapping(value = "/getAllStudents")
     public String getAllData(){
         List<Map<String, Object>> resultList = new ArrayList<>();
