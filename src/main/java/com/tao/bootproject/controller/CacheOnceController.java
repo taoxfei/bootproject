@@ -8,7 +8,7 @@ import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/batch")
-public class TestController {
+public class CacheOnceController {
 
     @Autowired
     private BatchProcessingService batchService;

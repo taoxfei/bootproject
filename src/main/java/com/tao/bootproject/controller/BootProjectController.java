@@ -27,8 +27,6 @@ import java.util.Map;
 public class BootProjectController {
     @Autowired
     private StudentService studentService;
-    @Value("${testClass}")
-    private String testClass;
     @Autowired
     private DataSource dataSource;
     @Autowired
@@ -44,7 +42,7 @@ public class BootProjectController {
     public String getData(){
         return studentService.selectByPrimaryKey(2).toString();
     }*/
-    @RequestMapping(value = "/getName")
+    @RequestMapping(value = "/getAllStudents")
     public String getAllData(){
         List<Map<String, Object>> resultList = new ArrayList<>();
         try (Connection connection = dataSource.getConnection();
@@ -70,7 +68,7 @@ public class BootProjectController {
 
     }
 
-    @RequestMapping(value = "/getSingleData")
+    @RequestMapping(value = "/getSingleStudent")
     public String getSingleData(int id){
 
         Map<String, Object> stuMap = (Map<String, Object>) studentStaticDomain.getStudentConcurrentHashMap().get(String.valueOf(id));
@@ -100,20 +98,7 @@ public class BootProjectController {
         }
 
     }
-    @RequestMapping(value = "/getTestData")
-    public String getTestData(String cardbin,String cencod){
-        LocalDateTime reqTime = LocalDateTime.now();
-        int a =1;
-        LocalDateTime nowTime = LocalDateTime.now();
-        System.out.println(reqTime.toLocalDate());
-        System.out.println(nowTime);
-        if (reqTime.toLocalDate().equals(nowTime.toLocalDate())) {
-            return "相同";
-        }
-        return "不同";
-    }
-
-    @RequestMapping("/test")
+    @RequestMapping("/testMediaName")
     public String test(Integer id) {
 
         System.out.println(card.media().getMediaName());
