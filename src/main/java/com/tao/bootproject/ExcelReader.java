@@ -13,6 +13,8 @@ import java.util.Map;
 public class ExcelReader {
 
     public enum DayOfWeek{
+
+        //每个常量都调用构造函数，创建一个名为MONDAY的DayOfWeek枚举实例
         MONDAY("Monday"),
         TUESDAY("Tuesday"),
         WEDNESDAY("Wednesday"),
@@ -23,6 +25,7 @@ public class ExcelReader {
 
         private String displayValue;
 
+        //私有构造器，默认为private类型，不是public、protected类型
         DayOfWeek(String displayValue) {
             this.displayValue = displayValue;
         }
@@ -35,5 +38,6 @@ public class ExcelReader {
     public static void main(String[] args) {
         DayOfWeek today = DayOfWeek.MONDAY;
         System.out.println(today.displayValue);
+        System.out.println(today.getDisplayValue());
     }
 }
