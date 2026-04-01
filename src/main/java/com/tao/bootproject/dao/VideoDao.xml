@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tao.bootproject.dao.VideoDao">
+
+    <resultMap id="BaseResultMap" type="com.tao.bootproject.dao.entity.Video">
+        <!--@Table video-->
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="size" column="size" jdbcType="INTEGER"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="url" column="url" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="BaseResultMap">
+        select
+        id, file_name, size, title, url
+        from video
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="BaseResultMap">
+        select
+        id, file_name, size, title, url
+        from video
+        <where>
+            <if test="video.id != null">
+                and id = #{video.id}
+            </if>
+            <if test="video.fileName != null and video.fileName != ''">
+                and file_name = #{video.fileName}
+            </if>
+            <if test="video.size != null">
+                and size = #{video.size}
+            </if>
+            <if test="video.title != null and video.title != ''">
+                and title = #{video.title}
+            </if>
+            <if test="video.url != null and video.url != ''">
+                and url = #{video.url}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--通过实体作为筛选条件查询-->
+    <select id="queryAll" resultMap="BaseResultMap">
+    select
+    id, file_name, size, title, url
+    from video
+    </select>
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from video
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="fileName != null and fileName != ''">
+                and file_name = #{fileName}
+            </if>
+            <if test="size != null">
+                and size = #{size}
+            </if>
+            <if test="title != null and title != ''">
+                and title = #{title}
+            </if>
+            <if test="url != null and url != ''">
+                and url = #{url}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into video(file_name, size, title, url)
+        values (#{fileName}, #{size}, #{title}, #{url})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into video(file_name, size, title, url)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.fileName}, #{entity.size}, #{entity.title}, #{entity.url})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into video(file_name, size, title, url)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.fileName}, #{entity.size}, #{entity.title}, #{entity.url})
+        </foreach>
+        on duplicate key update
+        file_name = values(file_name),
+        size = values(size),
+        title = values(title),
+        url = values(url)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update video
+        <set>
+            <if test="fileName != null and fileName != ''">
+                file_name = #{fileName},
+            </if>
+            <if test="size != null">
+                size = #{size},
+            </if>
+            <if test="title != null and title != ''">
+                title = #{title},
+            </if>
+            <if test="url != null and url != ''">
+                url = #{url},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from video where id = #{id}
+    </delete>
+
+</mapper>
+

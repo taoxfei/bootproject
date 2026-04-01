@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java 简易视频点播</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .upload-box { border: 1px dashed #ccc; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .video-card { border-bottom: 1px solid #eee; padding: 10px 0; }
+        video { width: 60%; high: 60%; background: #000; margin-top: 10px; }
+        h2 { margin-top: 0; }
+    </style>
+    <!-- 使用在线 favicon 或本地图片 -->
+    <link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAQAAAAAAAoAQAAFgAAACJAAAAAAAgAAABAAAAgIAEAAAAAAEAQAAAAAAAGAABAAAAAAAAAAAAAAAEAAAAAAA/9k=" type="image/x-icon">
+    <!-- 或者使用空图标避免 404 -->
+    <link rel="shortcut icon" href="data:;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+</head>
+<body>
+
+<h1>📹 视频管理后台</h1>
+
+<!-- 上传表单 -->
+<div class="upload-box">
+    <h3>上传新视频</h3>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="输入视频标题" required style="width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box;">
+        <input type="file" name="file" accept="video/*" required>
+        <button type="submit" style="padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer;">上传并保存</button>
+    </form>
+</div>
+
+<!-- 视频列表 -->
+<h3>已上传视频列表</h3>
+<div th:each="video : ${videos}" class="video-card">
+    <h2 th:text="${video.title}">视频标题</h2>
+    <p>大小: <span th:text="${#numbers.formatDecimal(video.size / 1024 / 1024, 1, 2)}">0</span> MB</p>
+    <!-- HTML5 播放器 -->
+    <video controls>
+        <source th:src="@{${video.url}}" type="video/mp4">
+        您的浏览器不支持视频标签。
+    </video>
+</div>
+
+<div th:if="${param.error}" style="color: red; text-align: center;">
+    上传失败，请检查文件大小限制。
+</div>
+
+</body>
+</html>
